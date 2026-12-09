@@ -1,10 +1,14 @@
 import { X , Menu } from "lucide-react"
 import { motion, AnimatePresence } from "motion/react"
-import { useEffect, useState } from "react"
+import { useEffect } from "react"
 import scrollToSection from "../scrollToSection"
 
-const Navbar = () => {
-    const [menuOpen, setMenuOpen] = useState(false)
+type NavbarProps = {
+    menuOpen: boolean
+    onMenuOpenChange: (isOpen: boolean) => void
+}
+
+const Navbar = ({ menuOpen, onMenuOpenChange }: NavbarProps) => {
 
     useEffect(() => {
         document.body.style.overflow = menuOpen ? "hidden" : ""
@@ -28,7 +32,7 @@ const Navbar = () => {
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.55, ease: "easeOut" }}
-        className="fixed top-0 left-0 z-30 w-full border-b border-white/5 bg-background/80 backdrop-blur-xl"
+        className="fixed top-0 left-0 z-30 w-full border-b border-white/10 bg-background backdrop-blur-xl"
     >
         <nav className="mx-auto flex h-18 max-w-6xl items-center justify-between px-5 md:px-8" aria-label="Main navigation">
             <motion.a
@@ -56,7 +60,7 @@ const Navbar = () => {
                             href={link.href}
                             onClick={(event) => {
                                 event.preventDefault()
-                                setMenuOpen(false)
+                                onMenuOpenChange(false)
                                 scrollToSection(link.href)
                             }}
                             className="group relative block px-3 py-2 text-sm font-bold text-body transition-colors duration-300 hover:text-primary"
@@ -69,7 +73,7 @@ const Navbar = () => {
             </menu>
 
             <button
-                onClick={() => setMenuOpen(true)}
+                onClick={() => onMenuOpenChange(true)}
                 className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-heading transition-colors hover:border-primary/50 hover:text-primary md:hidden"
                 aria-label="Open navigation"
                 aria-expanded={menuOpen}
@@ -84,8 +88,8 @@ const Navbar = () => {
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
-                    className="fixed inset-0 z-40 bg-[#050914]/90 backdrop-blur-md md:hidden"
-                    onClick={() => setMenuOpen(false)}
+                    className="fixed inset-0 z-40 bg-[#050914]/25 md:hidden"
+                    onClick={() => onMenuOpenChange(false)}
                 >
                     <motion.menu
                         initial={{ x: "100%" }}
@@ -98,7 +102,7 @@ const Navbar = () => {
                     >
                         <div className="mb-8 flex justify-end">
                             <button
-                                onClick={() => setMenuOpen(false)}
+                                onClick={() => onMenuOpenChange(false)}
                                 className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 text-heading transition-colors hover:border-primary/50 hover:text-primary"
                                 aria-label="Close navigation"
                             >
@@ -118,7 +122,7 @@ const Navbar = () => {
                                     href={link.href}
                                     onClick={(event) => {
                                         event.preventDefault()
-                                        setMenuOpen(false)
+                                        onMenuOpenChange(false)
                                         scrollToSection(link.href)
                                     }}
                                     className="block py-4 text-lg font-bold text-heading transition-all duration-300 hover:translate-x-2 hover:text-primary"
