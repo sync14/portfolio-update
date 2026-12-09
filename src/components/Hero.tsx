@@ -30,16 +30,25 @@ const Hero = () => {
                 <p className="my-6 max-w-xl text-base leading-relaxed text-body md:text-lg">
                     I love turning ideas into reality with modern web technologies.
                 </p>
-                <a
-                    href="#contact"
-                    onClick={(event) => {
-                        event.preventDefault()
-                        scrollToSection("#contact")
-                    }}
-                    className="rounded-md border border-primary bg-primary px-6 py-3 font-bold text-background shadow-[0_10px_30px_rgba(37,139,255,.18)] transition-all duration-300 hover:-translate-y-1 hover:bg-transparent hover:text-primary"
-                >
-                    Contact Me
-                </a>
+                <div className="flex flex-wrap justify-center gap-4 md:justify-start">
+                    <a
+                        href="#contact"
+                        onClick={(event) => {
+                            event.preventDefault()
+                            scrollToSection("#contact")
+                        }}
+                        className="rounded-md border border-primary bg-primary px-6 py-3 font-bold text-background shadow-[0_10px_30px_rgba(37,139,255,.18)] transition-all duration-300 hover:-translate-y-1 hover:bg-transparent hover:text-primary"
+                    >
+                        Contact Me
+                    </a>
+                    <a
+                        href="/SoeYanNaingCV.pdf"
+                        download
+                        className="rounded-md border border-primary px-6 py-3 font-bold text-primary transition-all duration-300 hover:-translate-y-1 hover:bg-primary hover:text-background"
+                    >
+                        Download CV
+                    </a>
+                </div>
             </motion.article>
 
             <motion.div
