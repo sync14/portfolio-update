@@ -23,8 +23,8 @@ const contactMethods = [
 ]
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com", icon: Code },
-  { label: "Facebook", href: "https://www.facebook.com", icon: Users },
+  { label: "GitHub", href: "https://github.com/sync14", icon: Code },
+  { label: "Facebook", href: "https://www.facebook.com/share/1Mhq5dxxmW/", icon: Users },
 ]
 
 const Contact = () => {
