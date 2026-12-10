@@ -10,13 +10,13 @@ import { motion } from "motion/react"
 
 const gallery = [
   {
-    title: "Students",
-    category: "Student management",
+     title: "Dashboard Overview",
+    category: "Platform overview",
     image: "/projects/eduview1.png",
   },
   {
-    title: "Dashboard Overview",
-    category: "Platform overview",
+    title: "Student",
+    category: "Student Management",
     image: "/projects/eduview2.png",
   },
   {
@@ -25,8 +25,8 @@ const gallery = [
     image: "/projects/eduview3.png",
   },
   {
-    title: "Faculty Admin Screen",
-    category: "Faculty administration",
+    title: "Faculty Management",
+    category: "Faculty mangement",
     image: "/projects/eduview4.png",
   },
   {
@@ -34,6 +34,22 @@ const gallery = [
     category: "Subject management",
     image: "/projects/eduview5.png",
   },
+  {
+    title: "Assessments",
+    category: "Assessment management",
+    image: "/projects/eduview6.png",
+  },
+  {
+    title: "Results",
+    category: "Result management",
+    image: "/projects/eduview7.png",
+  },
+  {
+    title: "RABC",
+    category: "Role-based access control",
+    image: "/projects/eduview8.png",
+  },
+
 ]
 
 const Project = () => {
